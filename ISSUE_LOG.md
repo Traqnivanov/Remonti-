@@ -447,7 +447,7 @@ In a separate safe branch:
 
 ## ISSUE-015 — Other local writes can appear saved after a failed transaction
 
-**Status:** DISCOVERED IN DRAFT, NOT MERGED  
+**Status:** FIXED IN DRAFT / VERIFIED 03.12.2026 / NOT MERGED
 **Category:** Property diary / draft and setup persistence  
 **Discovered during:** 2026-11-09 follow-up implementation review  
 **Affected paths/pages:** `prototypes/property-diary-lab.html` in Draft PR #26.
@@ -461,12 +461,13 @@ In a separate safe branch:
 **Current-task blocker:** NO for Draft publication-flow QA; YES for claiming the prototype as reliable storage.
 
 **Authorization / implementation:**
-- Owner fix approval: NOT REQUESTED
+- Owner instruction: 03.12.2026 — resume the client diary; bounded reliability repair within existing Draft prototype
 - Branch: `prototype/property-diary-lab-v1`
 - PR: #26 (Draft)
-- QA: Source-path review only
+- QA: real Chromium + IndexedDB: quota rejection and transaction abort; failed project/room/basis/task/subtask remain absent after a later successful write; retry preserves input; photo draft/edit/publish + reload; duplicate-submit guard; failed selection rollback; client navigation and no horizontal overflow at 360/390/412 px. Local simulated data only.
 - Owner merge approval: NO
 - Merge commit: none
+- Implementation: all persisted mutations use an isolated structured-cloned candidate; accepted state changes only after transaction completion. Controls are locked during the write; failure keeps forms and selected project consistent. Temporary no-DB mode remains explicitly labeled.
 - Live verification: not applicable
 
 ---
