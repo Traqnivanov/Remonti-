@@ -472,6 +472,34 @@ In a separate safe branch:
 
 ---
 
+## ISSUE-016 — Newer progress hides the outstanding conversation signal
+
+**Status:** CONFIRMED IN DRAFT / PRODUCT DECISION OPEN
+**Discovered during:** 03.12.2026 diary criteria audit, remote candidate `1209c140da8b3611454d5eabe2f75a91e19a6078`.
+**Affected paths:** `prototypes/property-diary-lab.html`, `showClient()`, `statusFor()`.
+**Evidence:** Real Chromium, synthetic example: publish a question about moisture in the bedroom, then a progress/photo record for the same work. The room card changes to “Има публикуван запис”; the question is not visible on the client home. The historical entry is retained. The model has no explicit open/resolved issue identity/lifecycle; later progress is not proof of resolution.
+**Impact:** A client abroad can overlook an unresolved question when newer work is shown.
+**Safe next step:** Propose a persistent outstanding-conversation signal linked to the exact question, with an explicit post-conversation outcome recorded by Owner. Define the lifecycle with Owner before implementation; no client online consent or automatic closure.
+**Implementation:** none; no merge/live authorization.
+
+## ISSUE-017 — Switching projects silently clears an unsaved entry
+
+**Status:** CONFIRMED IN DRAFT / NOT FIXED
+**Discovered during:** 03.12.2026 diary criteria audit on the same candidate.
+**Affected paths:** `prototypes/property-diary-lab.html`, project selection/example selection and `resetComposer()`.
+**Evidence:** Real Chromium: enter unsaved text, select a second test project. The entry textarea becomes empty without a guard or a draft save. Saved drafts are unaffected. The linked-work action guards an active composer, but the project selector does not.
+**Impact:** Owner can lose field notes or selected photos while working on a phone.
+**Safe next step:** Apply a coherent unsaved-entry policy to project changes/example opening and navigation: preserve/save/cancel as explicitly defined; verify text and photo cases. No implementation in this analysis.
+
+## ISSUE-018 — Whitespace-only entry has no trimmed-content validation
+
+**Status:** SOURCE-CONFIRMED VALIDATION GAP / END-TO-END PUBLICATION NOT YET PROVEN
+**Discovered during:** 03.12.2026 diary criteria audit.
+**Affected paths:** `collect()`, `validatePublication()`, HTML `required` textarea.
+**Evidence:** `collect()` trims text but does not reject the resulting empty string. `validatePublication()` checks progress photo/work only and returns for a question. HTML required does not reject whitespace. A browser probe reached review with whitespace; its immediate success-message observation was inconclusive, so final persistence must be separately tested before claiming a demonstrated empty publication.
+**Impact:** A photo or question could lack the concrete explanatory action required by the product.
+**Safe next step:** Confirm normal UI and saved-draft paths with an IndexedDB readback; enforce nonblank trimmed content at review/publish if approved. No source fix in this audit.
+
 ## New issue template
 
 ### ISSUE-XXX — Short title
