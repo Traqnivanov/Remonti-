@@ -169,6 +169,29 @@ In a separate safe branch:
 
 ---
 
+## ISSUE-005 — Referenced media paths absent from source tree
+
+**Status:** CONFIRMED in source; live impact UNKNOWN  
+**Category:** Media / social previews / gallery  
+**Discovered during:** Ivanov System Health stage 1A, read-only inventory, 04.12.2026  
+**Source main SHA:** `98e4a058e3ad458b13b284e98827dd72c1b4b329`
+
+**Evidence / reproduction:** At the pinned revision, the following exact paths referenced under the Remonti- GitHub Pages asset URL do not exist in the recursive repository tree:
+- [lom/index.html:36](https://github.com/Traqnivanov/Remonti-/blob/98e4a058e3ad458b13b284e98827dd72c1b4b329/lom/index.html#L36): `lom/ivanov-remonti-stroitelni-remonti-lom-logo.webp` (og:image; .jpg exists).
+- [montana/index.html:34,67](https://github.com/Traqnivanov/Remonti-/blob/98e4a058e3ad458b13b284e98827dd72c1b4b329/montana/index.html#L34): `ivanov-remonti-montana-logo.webp` (og:image, structured data; .jpg exists).
+- [montana/index.html:1365–1366](https://github.com/Traqnivanov/Remonti-/blob/98e4a058e3ad458b13b284e98827dd72c1b4b329/montana/index.html#L1365-L1366): `boyadisvane-apartament-sofia.jpg`, `gipsokarton-okachen-tavan-sofia.jpg` (service image configuration; corresponding .webp files exist).
+- [en/lom/index.html:1250](https://github.com/Traqnivanov/Remonti-/blob/98e4a058e3ad458b13b284e98827dd72c1b4b329/en/lom/index.html#L1250), line 1384; [de/lom/index.html:1198](https://github.com/Traqnivanov/Remonti-/blob/98e4a058e3ad458b13b284e98827dd72c1b4b329/de/lom/index.html#L1198), line 1332: `dekorativna-pqsachna-mazilka-sofia-01.jpg` (gallery arrays; -480.webp and -800.webp exist).
+
+**Risk / impact:** Social previews, service images and gallery entries may fail. Current production HTTP status, deployed revision and fallback behavior have not been verified. This is not a confirmed live 404 or outage.
+
+**Safe proposed next step:** Read-only check the actual asset URLs and browser behavior, establish deployed revision and approved intended image before proposing any isolated repair. Do not substitute, rename or delete files automatically.
+
+**Current-task blocker:** NO for inventory; live verification remains open.
+
+**Authorization / implementation:** Owner fix approval: NO. No page, asset, SEO or deployment change. This log entry is mandated by START_HERE #2 and is not permission to fix.
+
+---
+
 ## New issue template
 
 ### ISSUE-XXX — Short title
